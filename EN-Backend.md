@@ -1,0 +1,46 @@
+# Backend
+
+## Purpose
+Contains the complete Spring Boot application of the Real-Estate-Maintenance-Optimizer (REST API, appointment logic, route optimization, AI-supported duration estimation).
+
+## Technologies
+Java 25 (LTS), Spring Boot 3, Spring Security, JJWT (JSON Web Token), Spring Data JPA, Spring Mail, PostgreSQL (user/auth), MongoDB (appointments & objects), LangChain4j (AI integration)
+
+## Folder Structure
+
+### `src/main/java/com/remo/realestatemaintainceoptimizer/`
+Root directory of the actual application source code.
+
+**Already present:**
+
+- **`controller/`** – REST endpoints of the application, e.g. appointment, material, and route management. One controller per business domain, no business logic inside the controller; use `service/` instead. Currently contains:
+  - `VersionController` — `GET /api/version`, reporting the version currently packaged from `pom.xml` via Spring Boot's `BuildProperties` (generated at build time through the `spring-boot-maven-plugin` `build-info` goal, bound to the `generate-resources` phase so it runs before compilation/tests).
+  - `AppointmentController` — `GET/POST /api/appointments`, `GET /api/appointments/{id}`, `PATCH /api/appointments/{id}/schedule` (move) and `DELETE /api/appointments/{id}?scope=single|series` (the latter also removing every not-yet-past occurrence of a recurring series).
+  - `GlobalExceptionHandler` — maps domain exceptions (`exception/`) to localized `404`/`409`/`400` responses.
+- **`dto/`** – Data Transfer Objects for exchanging data between backend and frontend, decoupled from the internal entities. Currently contains: `VersionResponse`, `ErrorResponse`, and the appointment request/response DTOs (`CreateAppointmentRequest`, `MoveAppointmentRequest`, `AppointmentResponse`, `HistoryEntryResponse`).
+- **`config/`** – General application configuration. Currently contains: `CorsConfig` (CORS for the frontend dev server, origin configured via `remo.frontend.base-url`, allowing `GET`/`POST`/`PATCH`/`DELETE` on `/api/**`), `LocalizationConfig` (resolves the request locale from the `Accept-Language` header, falling back to English when no supported locale is requested), and `StorageProperties` (the appointment JSON-file storage directory, `remo.storage.directory`).
+- **`service/`** – Business logic. Currently contains `AppointmentService`: validation, recurrence materialization (a recurring appointment eagerly creates a fixed horizon of 12 future occurrences sharing one `seriesId`, each independently movable/lockable/deletable), move with a locked-appointment guard, single-vs-series delete, and localizing each appointment's history log on read.
+- **`repository/`** – Data access. Currently contains `AppointmentFileRepository`, a **temporary** JSON-file-backed repository (one file per appointment) standing in for the MongoDB repository described in [Tech Stack](EN-Tech-Stack) until a real database is wired up.
+- **`entity/`** – Domain model records. Currently contains `Appointment`, `HistoryEntry` and `HistoryEventType` — plain Java records for now, not JPA/MongoDB-mapped, since there is no database yet.
+- **`exception/`** – Domain exceptions (`AppointmentNotFoundException`, `AppointmentLockedException`, `InvalidRecurrenceException`) translated into HTTP responses by `GlobalExceptionHandler`.
+
+**Planned, not yet implemented:**
+
+- **`security/`** – Spring Security configuration and JWT handling (authentication, authorization, token creation/validation).
+- **`ai/`** – LangChain4j integration for AI-supported estimation of appointment duration based on similar previous appointments.
+- Replacing `AppointmentFileRepository`'s JSON files with real PostgreSQL (user/auth) and MongoDB (appointments & objects) persistence.
+
+### `src/main/resources/`
+Application configuration files: `application.yml` (Spring Boot configuration, incl. `spring.messages.basename`, `remo.frontend.base-url` and `remo.storage.directory`) and `locales/` (German/English translations for dynamic, server-generated text via Spring's `MessageSource`: `messages.properties`, `messages_de.properties`, `messages_en.properties`, resolved via `LocalizationConfig`). Database migrations will be added here once persistence is implemented.
+
+### `ExampleTerms/`
+Gitignored, created automatically at runtime under the backend working directory: one JSON file per appointment, the temporary storage described under `repository/` above.
+
+### `src/test/java/...`
+JUnit tests, structure mirrors `src/main/java/...`. Covers the version/localization/CORS config and the full appointment feature (repository, service, controller) — see [Testing](EN-Testing).
+
+### `pom.xml`
+Dependencies and build configuration (Maven). Holds the single source of truth for the application version (`<version>`), surfaced to the frontend via `GET /api/version`.
+
+## Conventions
+See [Coding Conventions](EN-Coding-Conventions): variable names in English, comments only as JavaDoc (one sentence, English), functions/methods always designed to be reusable.

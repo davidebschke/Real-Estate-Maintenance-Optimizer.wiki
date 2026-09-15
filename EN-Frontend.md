@@ -1,0 +1,44 @@
+# Frontend
+
+## Purpose
+Contains the complete Vue.js 3 application of the Real-Estate-Maintenance-Optimizer (calendar view, appointment creation, route optimization).
+
+## Technologies
+Vue.js 3, PrimeVue 4, Vue.cal (calendar view), Vue Router, Axios, Leaflet (route optimization, planned)
+
+## Folder Structure
+
+### `public/`
+Static files copied as-is by the build process (e.g. `favicon.ico`, `index.html`, static images). Assets that are imported or reused in code do not belong here; they belong in an assets folder under `src/`.
+
+### `src/`
+- **`components/`** – Reusable UI building blocks, one component per file, filename in PascalCase (e.g. `AppointmentFormDialog.vue`). No business logic or direct API calls inside components; use `composables/` or `services/` instead. Split into `components/layout/` (`AppHeader.vue`, `AppFooter.vue`, `NavigationMenu.vue`), `components/calendar/` (`AppCalendar.vue` wraps `vue-cal`, alongside `CalendarToolbar.vue`, `CalendarDayHeader.vue`, `CalendarEventCard.vue`), and `components/appointments/` (`AppointmentFormDialog.vue`, `AppointmentDetailDrawer.vue`, `AppointmentPropertySelect.vue`, `AppointmentMaterialInput.vue`, `AppointmentAiSuggestionBanner.vue`).
+- **`views/`** – Pages / route targets, one view per route, filename usually suffixed with `View` (e.g. `CalendarView.vue`). Views orchestrate components and should contain as little own logic as possible.
+- **`router/`** – Central Vue Router configuration: route definitions, mapping to views, navigation guards, lazy-loading.
+- **`services/`** – Axios-based API clients for communicating with the Spring Boot backend, one service per business domain (e.g. `versionService.ts`, `appointmentService.ts`).
+- **`stores/`** – Global state management (Pinia). `stores/appointments.ts` is the first real use of Pinia in this app — needed because the header's "+Termin" button and the calendar overlay must act on the same state. No direct API access inside a store, use `services/` instead.
+- **`composables/`** – Reusable Vue Composition functions, naming convention `useXxx` (e.g. `useCalendarNavigation`, `useCalendarAppointments`, `useAppointmentDeleteConfirmation`).
+- **`data/`** – Hardcoded example/reference data standing in for a not-yet-built backend (e.g. `exampleProperties.ts`).
+- **`types/`** – Hand-written TypeScript types plus ambient shims for untyped packages (e.g. `vue-cal-shims.d.ts`).
+- **`utils/`** – Small, reusable, framework-agnostic helper functions (e.g. locale-aware date formatting, `appointmentSchedulingOptions.ts`).
+- **`i18n/`** – Central `vue-i18n` setup, merging all locale message bundles from `locales/`.
+- **`locales/`** – Translation message files for static UI text, split into `de/` (active default locale) and `en/` (fallback locale), one JSON file per feature namespace.
+- **`styles/`** – Component styles extracted from `.vue` files, mirroring the `components/` folder structure.
+- **`__tests__/`** – Vitest unit tests (component, composable, service and store tests) plus a shared `setup.ts`.
+
+### `e2e/`
+Playwright end-to-end tests (e.g. `navigation.spec.ts`, `calendar.spec.ts`, `appointments.spec.ts`), run via `npm run test:e2e`. The appointment flows need the backend running locally (`mvn spring-boot:run`), since Playwright's `webServer` config only starts the frontend dev server.
+
+### `package.json`
+Dependencies and build/start scripts.
+
+## Implemented Features
+
+- **Layout:** the application header and footer. The footer shows a copyright notice and the backend-reported version.
+- **Navigation:** four main navigation entries (Overview, Calendar, Statistics, Properties) each route to a dedicated view. `OverviewView`, `StatisticsView` and `PropertiesView` currently render only a localized placeholder sentence; `CalendarView` renders the calendar.
+- **Calendar:** a `vue-cal`-based day/week/month/year calendar with a dark theme, custom toolbar with a localized date-range title, navigation, plus per-day appointment-count/travel-distance headers and colored per-category event cards.
+- **Appointments (create/read/move/delete):** fully implemented via the shared `stores/appointments.ts` Pinia store and two overlays: `AppointmentFormDialog.vue` (title/property/description/day/time/duration fields, "unverschiebbar" toggle, "Dauerauftrag" toggle with repeat-interval selector, material tag input, static AI-suggestion banner) and `AppointmentDetailDrawer.vue` (badges, description, material checklist, history log, inline reschedule form, delete action asking whether to remove a whole recurring series).
+- **Not yet implemented:** account management (only a non-functional placeholder), route/distance calculation, and location-based automatic scheduling.
+
+## Conventions
+See [Coding Conventions](EN-Coding-Conventions): variable names in English, comments only as JSDoc/TSDoc (one sentence, English), functions always designed to be reusable.
