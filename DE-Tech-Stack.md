@@ -1,5 +1,42 @@
 # Tech-Stack
 
+## Architekturdiagramm
+
+```mermaid
+flowchart TB
+    subgraph FE["🖥️ Frontend"]
+        direction TB
+        FE0["Vue.js 3"]
+        FE1["PrimeVue 4 (UI-Komponenten)"]
+        FE2["Vue.cal (Kalenderansicht)"]
+        FE3["Vue Router"]
+        FE4["Axios (HTTP-Client)"]
+        FE5["Leaflet (Routenoptimierung, geplant)"]
+    end
+
+    subgraph BE["☁️ Backend"]
+        direction TB
+        BE0["Java 25 (LTS) + Spring Boot 3"]
+        BE1["Spring Security + JJWT (Auth)"]
+        BE2["Spring Data JPA (Datenzugriff)"]
+        BE3["Spring Mail"]
+        BE4["LangChain4j (KI, geplant)"]
+    end
+
+    subgraph DB["🗄️ Datenbanken"]
+        direction TB
+        PG[("PostgreSQL\nUser / Auth\nSupabase / Neon.tech")]
+        MG[("MongoDB\nTermine & Objekte\nMongoDB Atlas")]
+        FILES[("JSON-Dateien\nAppointmentFileRepository\nvorlaeufig statt MongoDB")]
+    end
+
+    FE -- "REST API (Axios)" --> BE
+    BE1 --> PG
+    BE2 --> PG
+    BE4 -.geplant.-> MG
+    BE -- "aktuell" --> FILES
+```
+
 ## 🖥️ Frontend
 | Bereich            | Technologie        |
 |--------------------|---------------------|
