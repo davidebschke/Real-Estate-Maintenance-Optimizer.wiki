@@ -9,13 +9,13 @@ Real-Estate-Maintenance-Optimizer/
 │   │   │   ├── ViewPlaceholder.vue
 │   │   │   ├── layout/
 │   │   │   ├── calendar/
-│   │   │   └── appointments/
+│   │   │   ├── appointments/
+│   │   │   └── properties/
 │   │   ├── views/
 │   │   ├── router/
 │   │   ├── services/
 │   │   ├── stores/
 │   │   ├── composables/
-│   │   ├── data/
 │   │   ├── types/
 │   │   ├── utils/
 │   │   ├── i18n/
@@ -42,6 +42,7 @@ Real-Estate-Maintenance-Optimizer/
 │   │   ├── application.yml
 │   │   └── locales/
 │   ├── ExampleTerms/               # gitignored, Laufzeit-Speicher (siehe Backend-Seite)
+│   ├── ExampleObjects/              # eingecheckt, vorbefüllte Objekt-JSON-Dateien (siehe Backend-Seite)
 │   ├── src/test/java/...
 │   └── pom.xml
 ├── .claude/
@@ -60,8 +61,8 @@ Real-Estate-Maintenance-Optimizer/
 com.remo.realestatemaintainceoptimizer
 ├── controller/     # REST-Endpunkte
 ├── service/        # Business-Logik
-├── repository/     # Persistenz (Spring Data JPA, sobald Datenbank angebunden; aktuell JSON-Datei-Repository für Termine)
-├── entity/         # Domänenmodell (JPA-Entities, sobald Datenbank angebunden; aktuell einfache Records für Termine)
+├── repository/     # Persistenz (Spring Data JPA, sobald Datenbank angebunden; aktuell JSON-Datei-Repositories für Termine und Objekte)
+├── entity/         # Domänenmodell (JPA-Entities, sobald Datenbank angebunden; aktuell einfache Records für Termine und Objekte)
 ├── dto/            # Data Transfer Objects
 ├── exception/      # Domain-Exceptions, in HTTP-Antworten übersetzt
 ├── security/       # JWT / Spring-Security-Konfiguration
