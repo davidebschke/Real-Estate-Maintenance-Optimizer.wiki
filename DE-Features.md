@@ -5,14 +5,15 @@ Implementierungsrelevante Reihenfolge:
 ## 1. 📅 Terminübersicht
 - **Kurzansicht:** Übersichtliche Kalenderdarstellung aller anstehenden Termine.
 - **Detailansicht:** Ein Klick öffnet sämtliche Kunden- und Auftragsdetails.
+- **Erledigt-Status:** Ein Auftrag kann direkt in der Detailansicht als erledigt markiert werden; er wird daraufhin farblich hervorgehoben und im Kalender bis zur tatsächlichen Endzeit dargestellt.
 
-> Umsetzungsstatus: siehe [Frontend](DE-Frontend), Abschnitt „Implementierte Features“ (Kalender vollständig implementiert).
+> Umsetzungsstatus: siehe [Frontend](DE-Frontend), Abschnitt „Implementierte Features“ (Kalender vollständig implementiert, inklusive Erledigt-Status).
 
 ## 2. ➕ Terminerstellung
 - **Eingabemaske:** Schnelle manuelle Erstellung von Aufträgen (im MVP ausschließlich manuelles Formular).
 - **Spracheingabe / Audio-Funktion:** Freihändige Terminerstellung per Sprachbefehl (Backlog, noch nicht Teil des MVP).
 
-> Umsetzungsstatus: Anlegen/Lesen/Verschieben/Löschen von Terminen ist vollständig implementiert (Backend `AppointmentController`/`AppointmentService`, Frontend `stores/appointments.ts` + Overlays).
+> Umsetzungsstatus: Anlegen/Lesen/Verschieben/Löschen/Erledigt-Markieren von Terminen ist vollständig implementiert (Backend `AppointmentController`/`AppointmentService`, Frontend `stores/appointments.ts` + Overlays).
 
 ## 3. 🗺️ Ortsabhängige Planung
 - Intelligent abgestimmte Routen zur **Reduzierung von Fahrzeiten** zwischen Einsatzorten.

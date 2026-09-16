@@ -5,14 +5,15 @@ Listed in implementation-relevant order:
 ## 1. 📅 Appointment Overview
 - **Short View:** Clean calendar overview displaying all scheduled tasks.
 - **Detailed View:** Full job context and addresses available upon selection.
+- **Completion Tracking:** Mark a job as done directly from the detail view; it is recolored and its calendar block is drawn to the actual end time.
 
-> Status: see [Frontend](EN-Frontend), "Implemented Features" (calendar fully implemented).
+> Status: see [Frontend](EN-Frontend), "Implemented Features" (calendar fully implemented, including the completed status).
 
 ## 2. ➕ Appointment Creation
 - **Standard Input Form:** Fast manual entry interface (the only creation method in the MVP).
 - **Voice/Audio Feature:** Hands-free appointment logging (backlog, not part of the MVP yet).
 
-> Status: create/read/move/delete for appointments is fully implemented (backend `AppointmentController`/`AppointmentService`, frontend `stores/appointments.ts` + overlays).
+> Status: create/read/move/delete/complete for appointments is fully implemented (backend `AppointmentController`/`AppointmentService`, frontend `stores/appointments.ts` + overlays).
 
 ## 3. 🗺️ Location-Based Planning
 - Smart location grouping to **minimize driving time** between service calls.
