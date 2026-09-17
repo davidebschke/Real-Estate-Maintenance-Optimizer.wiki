@@ -10,7 +10,8 @@ Real-Estate-Maintenance-Optimizer/
 │   │   │   ├── layout/
 │   │   │   ├── calendar/
 │   │   │   ├── appointments/
-│   │   │   └── properties/
+│   │   │   ├── properties/
+│   │   │   └── overview/
 │   │   ├── views/
 │   │   ├── router/
 │   │   ├── services/
