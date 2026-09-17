@@ -47,7 +47,8 @@ Real-Estate-Maintenance-Optimizer/
 │   └── pom.xml
 ├── .claude/
 │   ├── rules/
-│   └── skills/
+│   └── skills/                     # project-specific skills, plus the GitHub spec-kit skills (speckit-constitution, speckit-specify, speckit-plan, speckit-tasks, speckit-clarify, speckit-checklist, speckit-analyze, speckit-implement, speckit-converge, speckit-taskstoissues)
+├── .specify/                       # GitHub spec-kit (Spec-Driven Development) infrastructure: memory/constitution.md, templates/, scripts/bash/, workflows/speckit/
 ├── .github/
 │   └── ISSUE_TEMPLATE/
 ├── README.md
