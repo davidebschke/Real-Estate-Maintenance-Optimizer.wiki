@@ -8,7 +8,7 @@
 | Kalenderansicht    | Vue.cal             |
 | Routing            | Vue Router          |
 | HTTP-Client        | Axios               |
-| Routenoptimierung  | Leaflet (geplant, siehe [Features](DE-Features) Nr. 6) |
+| Kartenansicht      | Leaflet — im Einsatz für die Terminkarte auf der Übersichtsseite; die vollständige Routenoptimierung ist noch geplant, siehe [Features](DE-Features) Nr. 6 |
 
 ## ☁️ Backend
 | Bereich                  | Technologie                              |

@@ -8,7 +8,7 @@
 | Calendar View      | Vue.cal           |
 | Routing            | Vue Router        |
 | HTTP Client        | Axios             |
-| Route Optimization | Leaflet (planned, see [Features](EN-Features) #6) |
+| Map View           | Leaflet — used for the appointment map on the overview page; full route optimization is still planned, see [Features](EN-Features) #6 |
 
 ## ☁️ Backend
 | Area                     | Technology                  |

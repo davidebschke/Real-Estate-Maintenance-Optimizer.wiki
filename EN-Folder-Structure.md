@@ -11,7 +11,8 @@ Real-Estate-Maintenance-Optimizer/
 │   │   │   ├── calendar/
 │   │   │   ├── appointments/
 │   │   │   ├── properties/
-│   │   │   └── overview/
+│   │   │   ├── overview/
+│   │   │   └── map/
 │   │   ├── views/
 │   │   ├── router/
 │   │   ├── services/
