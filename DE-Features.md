@@ -64,9 +64,9 @@ PostgreSQL und MongoDB bleiben gehostet (Supabase/Neon.tech, MongoDB Atlas) und 
 
 ### Deployment
 
-| Service   | Plattform                     | Hinweise                                                                |
-|-----------|--------------------------------|--------------------------------------------------------------------------|
-| Frontend  | **Netlify**                    | Build-Befehl `npm run build`, Publish-Verzeichnis `frontend/dist`       |
-| Backend   | **Render.com** oder **Fly.io** | Deployment aus dem Dockerfile des Backends; beide Plattformen können den Container direkt bauen und starten |
+| Service   | Plattform          | Hinweise                                                                                          |
+|-----------|--------------------|------------------------------------------------------------------------------------------------------|
+| Frontend  | **Oracle Cloud**   | Gebaut mit Vite (`npm run build`); der resultierende `dist`-Ordner wird direkt deployed, ohne Dockerfile |
+| Backend   | **Oracle Cloud**   | Gebaut mit Maven zu einem ausführbaren Jar, direkt auf Oracle Cloud Infrastructure (OCI) ausgeführt (`java -jar ...`), ohne Dockerfile |
 
-Beide Plattformen sollen künftig direkt aus den Dockerfiles im Repository bauen, sobald diese vorhanden sind — für das MVP ist keine separate CI-Image-Registry geplant.
+Beide Services deployen ihr Build-Ergebnis direkt (der `dist`-Ordner des Frontends, das ausführbare Jar des Backends) — für dieses Deployment wird kein Docker-Image und keine Container-Registry genutzt.
