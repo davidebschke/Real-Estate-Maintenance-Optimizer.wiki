@@ -53,20 +53,11 @@ Listed in implementation-relevant order:
 - Native mobile porting to **Android** & **iOS**
 - Voice/audio appointment capture (see Feature 2)
 
-## 🐳 Docker & Deployment
-
-### Local Development with Docker
-Both services are planned to run in containers, each with its own multi-stage `Dockerfile` and orchestrated locally via Docker Compose (not yet added to the repository):
-- **Frontend:** built with Vite, then served by nginx.
-- **Backend:** built with Maven, packaged as an executable jar, run on a slim JRE base image.
-
-PostgreSQL and MongoDB stay hosted (Supabase/Neon.tech, MongoDB Atlas) and are **not** part of the Compose setup.
-
-### Deployment
+## ☁️ Deployment
 
 | Service  | Platform          | Notes                                                                                           |
 |----------|-------------------|---------------------------------------------------------------------------------------------------|
-| Frontend | **Oracle Cloud**  | Built with Vite (`npm run build`); the resulting `dist` folder is deployed directly, without a Dockerfile |
-| Backend  | **Oracle Cloud**  | Built with Maven into an executable jar, run directly on Oracle Cloud Infrastructure (OCI) (`java -jar ...`), without a Dockerfile |
+| Frontend | **Oracle Cloud**  | Built with Vite (`npm run build`); the resulting `dist` folder is deployed directly |
+| Backend  | **Oracle Cloud**  | Built with Maven into an executable jar, run directly on Oracle Cloud Infrastructure (OCI) (`java -jar ...`) |
 
-Both services deploy their build output directly (the frontend's `dist` folder, the backend's executable jar) — no Docker image or container registry is used for this deployment.
+Both services deploy their build output directly (the frontend's `dist` folder, the backend's executable jar) — no Docker image or container registry is used for this deployment. PostgreSQL and MongoDB stay hosted (Supabase/Neon.tech, MongoDB Atlas).

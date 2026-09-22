@@ -53,20 +53,11 @@ Implementierungsrelevante Reihenfolge:
 - Native App-Portierung für **Android** und **iOS**
 - Sprach-/Audio-Terminerfassung (siehe Feature 2)
 
-## 🐳 Docker & Deployment
-
-### Lokale Entwicklung mit Docker
-Beide Services sollen künftig containerisiert laufen, jeweils mit eigenem mehrstufigen (`multi-stage`) `Dockerfile` und lokaler Orchestrierung über Docker Compose (noch nicht im Repository vorhanden):
-- **Frontend:** gebaut mit Vite, ausgeliefert über nginx.
-- **Backend:** gebaut mit Maven, als ausführbares Jar verpackt, betrieben auf einem schlanken JRE-Basis-Image.
-
-PostgreSQL und MongoDB bleiben gehostet (Supabase/Neon.tech, MongoDB Atlas) und sind **nicht** Teil des Compose-Setups.
-
-### Deployment
+## ☁️ Deployment
 
 | Service   | Plattform          | Hinweise                                                                                          |
 |-----------|--------------------|------------------------------------------------------------------------------------------------------|
-| Frontend  | **Oracle Cloud**   | Gebaut mit Vite (`npm run build`); der resultierende `dist`-Ordner wird direkt deployed, ohne Dockerfile |
-| Backend   | **Oracle Cloud**   | Gebaut mit Maven zu einem ausführbaren Jar, direkt auf Oracle Cloud Infrastructure (OCI) ausgeführt (`java -jar ...`), ohne Dockerfile |
+| Frontend  | **Oracle Cloud**   | Gebaut mit Vite (`npm run build`); der resultierende `dist`-Ordner wird direkt deployed |
+| Backend   | **Oracle Cloud**   | Gebaut mit Maven zu einem ausführbaren Jar, direkt auf Oracle Cloud Infrastructure (OCI) ausgeführt (`java -jar ...`) |
 
-Beide Services deployen ihr Build-Ergebnis direkt (der `dist`-Ordner des Frontends, das ausführbare Jar des Backends) — für dieses Deployment wird kein Docker-Image und keine Container-Registry genutzt.
+Beide Services deployen ihr Build-Ergebnis direkt (der `dist`-Ordner des Frontends, das ausführbare Jar des Backends) — für dieses Deployment wird kein Docker-Image und keine Container-Registry genutzt. PostgreSQL und MongoDB bleiben gehostet (Supabase/Neon.tech, MongoDB Atlas).
