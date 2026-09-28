@@ -42,9 +42,10 @@ Real-Estate-Maintenance-Optimizer/
 │   │   └── ...
 │   ├── src/main/resources/
 │   │   ├── application.yml
+│   │   ├── db/migration/          # Flyway-Migrationen für das PostgreSQL-Schema "remo"
 │   │   └── locales/
-│   ├── ExampleTerms/               # gitignored, Laufzeit-Speicher (siehe Backend-Seite)
-│   ├── ExampleObjects/              # eingecheckt, vorbefüllte Objekt-JSON-Dateien (siehe Backend-Seite)
+│   ├── docker-compose.yml          # lokales PostgreSQL 17 für die Entwicklung
+│   ├── .env.example                # dokumentiert die SPRING_DATASOURCE_*-Variablen für Produktion (Supabase)
 │   ├── src/test/java/...
 │   └── pom.xml
 ├── .claude/
@@ -65,8 +66,8 @@ Real-Estate-Maintenance-Optimizer/
 com.remo.realestatemaintainceoptimizer
 ├── controller/     # REST-Endpunkte
 ├── service/        # Business-Logik
-├── repository/     # Persistenz (Spring Data JPA, sobald Datenbank angebunden; aktuell JSON-Datei-Repositories für Termine und Objekte)
-├── entity/         # Domänenmodell (JPA-Entities, sobald Datenbank angebunden; aktuell einfache Records für Termine und Objekte)
+├── repository/     # Persistenz (Spring-Data-JPA-Repositories auf PostgreSQL)
+├── entity/         # Domänenmodell (JPA-Entities)
 ├── dto/            # Data Transfer Objects
 ├── exception/      # Domain-Exceptions, in HTTP-Antworten übersetzt
 ├── security/       # JWT / Spring-Security-Konfiguration

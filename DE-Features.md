@@ -60,4 +60,4 @@ Implementierungsrelevante Reihenfolge:
 | Frontend  | **Oracle Cloud**   | Gebaut mit Vite (`npm run build`); der resultierende `dist`-Ordner wird direkt deployed |
 | Backend   | **Oracle Cloud**   | Gebaut mit Maven zu einem ausführbaren Jar, direkt auf Oracle Cloud Infrastructure (OCI) ausgeführt (`java -jar ...`) |
 
-Beide Services deployen ihr Build-Ergebnis direkt (der `dist`-Ordner des Frontends, das ausführbare Jar des Backends) — für dieses Deployment wird kein Docker-Image und keine Container-Registry genutzt. PostgreSQL und MongoDB bleiben gehostet (Supabase/Neon.tech, MongoDB Atlas).
+Beide Services deployen ihr Build-Ergebnis direkt (der `dist`-Ordner des Frontends, das ausführbare Jar des Backends) — für dieses Deployment wird kein Docker-Image und keine Container-Registry genutzt. Die PostgreSQL-Datenbank bleibt bei Supabase gehostet (Projekt "RemoDB") und wird von der Oracle-Cloud-Instanz über Supabases Session-Pooler erreicht; die Verbindung wird über die GitHub-Secrets `REMO_DB_URL`, `REMO_DB_USERNAME` und `REMO_DB_PASSWORD` übergeben.

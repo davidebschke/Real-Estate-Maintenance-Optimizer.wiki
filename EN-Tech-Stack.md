@@ -18,18 +18,15 @@
 | Data Access              | Spring Data JPA             |
 | Mail Sending             | Spring Mail                 |
 
-## 🗄️ Databases
+## 🗄️ Database
 
-Polyglot persistence approach with two separate databases:
+All persistent data lives in a single relational database:
 
-| Area                             | Technology  | Hosting               |
-|-----------------------------------|-------------|------------------------|
-| Relational (User / Auth)         | PostgreSQL  | Supabase / Neon.tech   |
-| NoSQL (Appointments & Objects)    | MongoDB     | MongoDB Atlas          |
+| Area                                          | Technology  | Hosting                                                              |
+|-----------------------------------------------|-------------|----------------------------------------------------------------------|
+| Appointments & Objects (later also User/Auth) | PostgreSQL  | Supabase (project "RemoDB"); locally via `backend/docker-compose.yml` |
 
-- **PostgreSQL** stores user and authentication data, accessed via Spring Data JPA.
-- **MongoDB** stores appointments and their associated objects.
-- **Current (prototype deviation):** appointments are temporarily not stored in MongoDB but as individual JSON files via `AppointmentFileRepository` (`remo.storage.directory`, gitignored) — a placeholder mechanism until a real database is wired up, without changing the REST contract. Details in [Backend](EN-Backend).
+- **PostgreSQL** is accessed via Spring Data JPA, with the schema (`remo`) managed by Flyway migrations. Details in [Backend](EN-Backend), section "Persistence".
 
 ## 🤖 AI / Intelligence
 | Area       | Technology   |

@@ -18,18 +18,15 @@
 | Datenzugriff             | Spring Data JPA                           |
 | Mailversand              | Spring Mail                               |
 
-## 🗄️ Datenbanken
+## 🗄️ Datenbank
 
-Polyglotte Persistenz mit zwei getrennten Datenbanken:
+Alle persistenten Daten liegen in einer einzigen relationalen Datenbank:
 
-| Bereich                          | Technologie | Hosting               |
-|-----------------------------------|-------------|------------------------|
-| Relational (User / Auth)         | PostgreSQL  | Supabase / Neon.tech   |
-| NoSQL (Termine & Objekte)         | MongoDB     | MongoDB Atlas          |
+| Bereich                                        | Technologie | Hosting                                                               |
+|------------------------------------------------|-------------|-----------------------------------------------------------------------|
+| Termine & Objekte (später auch User/Auth)      | PostgreSQL  | Supabase (Projekt "RemoDB"); lokal über `backend/docker-compose.yml` |
 
-- **PostgreSQL** speichert Nutzer- und Authentifizierungsdaten, Zugriff über Spring Data JPA.
-- **MongoDB** speichert Termine und die zugehörigen Objekte.
-- **Aktuell (Prototyp-Abweichung):** Termine werden vorübergehend nicht in MongoDB, sondern als einzelne JSON-Dateien über `AppointmentFileRepository` gespeichert (`remo.storage.directory`, gitignored) — ein Platzhalter, bis eine echte Datenbank angebunden ist, ohne den REST-Vertrag zu ändern. Details siehe [Backend](DE-Backend).
+- **PostgreSQL** wird über Spring Data JPA angesprochen, das Schema (`remo`) verwalten Flyway-Migrationen. Details siehe [Backend](DE-Backend), Abschnitt "Persistenz".
 
 ## 🤖 AI / Intelligenz
 | Bereich    | Technologie   |
