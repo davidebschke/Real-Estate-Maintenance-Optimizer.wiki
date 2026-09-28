@@ -52,7 +52,8 @@ Real-Estate-Maintenance-Optimizer/
 │   └── skills/                     # project-specific skills, plus the GitHub spec-kit skills (speckit-constitution, speckit-specify, speckit-plan, speckit-tasks, speckit-clarify, speckit-checklist, speckit-analyze, speckit-implement, speckit-converge, speckit-taskstoissues)
 ├── .specify/                       # GitHub spec-kit (Spec-Driven Development) infrastructure: memory/constitution.md, templates/, scripts/bash/, workflows/speckit/
 ├── .github/
-│   └── ISSUE_TEMPLATE/
+│   ├── ISSUE_TEMPLATE/
+│   └── workflows/                  # GitHub Actions CI (backend-tests.yml, frontend-tests.yml) and CD (deploy-oracle-cloud.yml — builds and deploys to the Oracle Cloud instance via SSH/rsync/scp on every push to main)
 ├── README.md
 ├── SECURITY.md
 └── CLAUDE.md
