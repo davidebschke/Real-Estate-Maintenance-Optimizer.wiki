@@ -12,8 +12,9 @@ Real-Estate-Maintenance-Optimizer/
 │   │   │   ├── appointments/
 │   │   │   ├── properties/
 │   │   │   ├── overview/
-│   │   │   └── map/
-│   │   ├── views/
+│   │   │   ├── map/
+│   │   │   └── auth/                # Login-/Demo-Account-Bausteine
+│   │   ├── views/                 # inkl. LoginView
 │   │   ├── router/
 │   │   ├── services/
 │   │   ├── stores/
@@ -38,6 +39,7 @@ Real-Estate-Maintenance-Optimizer/
 │   │   ├── repository/
 │   │   ├── entity/
 │   │   ├── exception/
+│   │   ├── security/               # Spring Security + Sitzungs-JWT
 │   │   ├── dto/
 │   │   └── ...
 │   ├── src/main/resources/
@@ -45,8 +47,9 @@ Real-Estate-Maintenance-Optimizer/
 │   │   ├── db/migration/          # Flyway-Migrationen für das PostgreSQL-Schema "remo"
 │   │   └── locales/
 │   ├── docker-compose.yml          # lokales PostgreSQL 17 für die Entwicklung
-│   ├── .env.example                # dokumentiert die SPRING_DATASOURCE_*-Variablen für Produktion (Supabase)
+│   ├── .env.example                # dokumentiert die SPRING_DATASOURCE_*- und REMO_AUTH_*-Variablen für Produktion (Supabase)
 │   ├── src/test/java/...
+│   ├── src/test/resources/          # application.properties mit dem nur für Tests gültigen JWT-Secret
 │   └── pom.xml
 ├── .claude/
 │   ├── rules/

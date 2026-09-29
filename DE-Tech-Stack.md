@@ -24,7 +24,7 @@ Alle persistenten Daten liegen in einer einzigen relationalen Datenbank:
 
 | Bereich                                        | Technologie | Hosting                                                               |
 |------------------------------------------------|-------------|-----------------------------------------------------------------------|
-| Termine & Objekte (später auch User/Auth)      | PostgreSQL  | Supabase (Projekt "RemoDB"); lokal über `backend/docker-compose.yml` |
+| Termine, Objekte & User/Auth                   | PostgreSQL  | Supabase (Projekt "RemoDB"); lokal über `backend/docker-compose.yml` |
 
 - **PostgreSQL** wird über Spring Data JPA angesprochen, das Schema (`remo`) verwalten Flyway-Migrationen. Details siehe [Backend](DE-Backend), Abschnitt "Persistenz".
 
